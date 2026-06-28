@@ -1,7 +1,15 @@
 @tool
 extends EditorScript
 
-const EditorLog = preload('uid://babswmnh2kosn')
+static var EditorLog:_EneLog
+
+
+static func _static_init() -> void:
+	if Engine.has_singleton(&'EneLog'):
+		EditorLog = Engine.get_singleton(&'EneLog')
+	else:
+		EditorLog = _EneLog.new()
+		Engine.register_singleton(&'EneLog', EditorLog)
 
 
 func _run() -> void:
@@ -17,6 +25,15 @@ func _run() -> void:
 
 
 class MyRunOb extends EnetheruUtils.RunObject:
+
+	static var EditorLog:_EneLog
+
+	static func _static_init() -> void:
+		if Engine.has_singleton(&'EneLog'):
+			EditorLog = Engine.get_singleton(&'EneLog')
+		else:
+			EditorLog = _EneLog.new()
+			Engine.register_singleton(&'EneLog', EditorLog)
 
 	signal timer_completed
 	signal scene_timer_completed
