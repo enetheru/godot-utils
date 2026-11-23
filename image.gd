@@ -12,7 +12,7 @@ static func overlay(
 	overlay_img.convert(base_img.get_format())
 
 	var final_rect := base_rect.merge(Rect2i(pos, overlay_img.get_size() ))
-	var result_img := Image.create(
+	var result_img := Image.create_empty(
 		final_rect.size.x, final_rect.size.y,
 		false, base_img.get_format() )
 
